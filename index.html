@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+color:#fff;
+overflow-x:hidden;
+position:relative;
+}
+
+.screen{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+position:relative;
+}
+
+.hidden{display:none}
+
+.title{
+font-family:Pacifico,cursive;
+font-size:34px;
+display:flex;
+gap:10px;
+white-space:nowrap;
+animation:fadeDown 1.5s ease;
+text-align:center;
+}
+
+.subtitle{
+margin-top:10px;
+font-size:16px;
+opacity:0;
+animation:fadeUp 2s ease forwards;
+animation-delay:1s;
+}
+
+.btn{
+margin-top:15px;
+padding:12px 28px;
+border:none;
+border-radius:30px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+background:#fff;
+color:#ff4d6d;
+}
+
+.menu{
+margin-top:25px;
+width:100%;
+max-width:320px;
+}
+.menu button{
+width:100%;
+margin:10px 0;
+padding:15px;
+border:none;
+border-radius:25px;
+font-size:16px;
+font-weight:600;
+background:#fff;
+color:#ff4d6d;
+}
+
+/* SPECIAL GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+max-width:320px;
+margin-top:20px;
+}
+
+.gallery img{
+width:100%;
+aspect-ratio:1/1;
+object-fit:cover;
+border-radius:15px;
+box-shadow:0 6px 15px rgba(0,0,0,.25);
+transition:.3s;
+cursor:zoom-in;
+}
+
+/* ZOOMED PHOTO OVERLAY */
+.zoomOverlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.zoomedImg{
+max-width:90%;
+max-height:90%;
+border-radius:15px;
+}
+
+.closeBtn{
+position:absolute;
+top:15px;
+right:15px;
+font-size:24px;
+cursor:pointer;
+background:rgba(255,255,255,0.65);
+border:none;
+border-radius:50%;
+width:35px;
+height:35px;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#ff4d6d;
+font-weight:bold;
+z-index:10000;
+}
+
+/* SONG LIST */
+.song{
+background:rgba(255,255,255,.2);
+padding:12px;
+margin:5px 0;
+border-radius:15px;
+width:90%;
+max-width:300px;
+cursor:pointer;
+}
+
+/* SONG PLAYER */
+.player{
+position:fixed;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+padding:10px;
+background:rgba(0,0,0,.3);
+border-radius:20px;
+width:90%;
+max-width:300px;
+display:flex;
+flex-direction:column;
+align-items:center;
+z-index:999;
+}
+
+.player img{
+width:150px;
+border-radius:15px;
+margin-bottom:5px;
+}
+
+.playBtn{
+padding:10px 20px;
+border:none;
+border-radius:25px;
+font-size:16px;
+font-weight:600;
+background:#fff;
+color:#ff4d6d;
+cursor:pointer;
+margin-bottom:5px;
+}
+
+/* BACK BUTTON FIXED SONG SCREEN */
+.songBackBtn{
+position:fixed;
+top:75px; /* thoda aur upar shift kiya */
+left:50%;
+transform:translateX(-50%);
+z-index:999;
+padding:10px 20px;
+border:none;
+border-radius:25px;
+font-size:16px;
+font-weight:600;
+background:#fff;
+color:#ff4d6d;
+cursor:pointer;
+}
+
+/* SHIFT SONG TITLE & BUTTONS UP */
+.songTitleContainer{
+margin-top:-60px; /* aur thoda upar shift */
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+/* CAKE BALLOONS */
+.balloon{
+position:absolute;
+font-size:28px;
+animation:float 5s linear infinite;
+}
+
+@keyframes fadeDown{
+from{opacity:0;transform:translateY(-40px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes float{
+0%{transform:translateY(0) translateX(0);}
+25%{transform:translateY(-40px) translateX(10px);}
+50%{transform:translateY(-80px) translateX(-10px);}
+75%{transform:translateY(-40px) translateX(10px);}
+100%{transform:translateY(0) translateX(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="bg-music.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="songPlayer"></audio>
+<audio id="fireworksSound">
+  <source src="fireworks.mp3" type="audio/mpeg">
+</audio>
+
+<!-- START -->
+<div class="screen" id="start">
+  <div class="title">🎉 Happy Birthday 🎉</div>
+  <div class="subtitle">Happy Birthday! 🎉 Wishing you a day full of happiness, smiles & positive moments. ✨</div>
+  <button class="btn" onclick="goHome()">✨ Let’s Go ✨</button>
+</div>
+
+<!-- HOME -->
+<div class="screen hidden" id="home">
+  <div class="title">🎂 This Is Special 4u 🎂</div>
+  <div class="menu">
+    <button onclick="openPage('special')">📸 My Special One</button>
+    <button onclick="openPage('letter')">💌 My Letter</button>
+    <button onclick="openPage('cake')">🎂 Cut Your Cake</button>
+    <button onclick="openPage('songs')">🎵 My Fav Songs For You</button>
+  </div>
+</div>
+
+<!-- SPECIAL -->
+<div class="screen hidden" id="special">
+  <div class="title">💖 My Special One 💖</div>
+  <div class="gallery">
+    <img src="sp1.jpg" onclick="zoomPhoto(this)">
+    <img src="sp2.jpg" onclick="zoomPhoto(this)">
+    <img src="sp3.jpg" onclick="zoomPhoto(this)">
+    <img src="sp4.jpg" onclick="zoomPhoto(this)">
+    <img src="sp5.jpg" onclick="zoomPhoto(this)">
+    <img src="sp6.jpg" onclick="zoomPhoto(this)">
+    <img src="sp7.jpg" onclick="zoomPhoto(this)">
+  </div>
+  <button class="btn" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- LETTER -->
+<div class="screen hidden" id="letter">
+  <div class="title">💌 My Letter 💌</div>
+  <p style="max-width:320px">
+    You are the most special person in my life 💖  
+    Happy Birthday 🎂✨
+  </p>
+  <button class="btn" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- CAKE -->
+<div class="screen hidden" id="cake">
+  <div class="title" id="cakeTitle" style="font-size:24px;white-space:normal;">🎂 Double Tap to Cut Your Cake 🎂</div>
+  <img src="cake.png" width="250" id="cakeImg" ondblclick="cutCake()">
+  <p>👇 Double Tap 👇</p>
+  <button class="btn" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- SONGS -->
+<div class="screen hidden" id="songs">
+  <div class="songTitleContainer">
+    <div class="title">🎵 For You 🎵</div>
+  </div>
+  <button class="songBackBtn" onclick="back()">⬅ Back</button>
+
+  <div class="song" onclick="openSong('song1.mp3','song1.png','Song 1')">❤️ Song 1</div>
+  <div class="song" onclick="openSong('song2.mp3','song2.png','Song 2')">❤️ Song 2</div>
+  <div class="song" onclick="openSong('song3.mp3','song3.png','Song 3')">❤️ Song 3</div>
+  <div class="song" onclick="openSong('song4.mp3','song4.png','Song 4')">❤️ Song 4</div>
+  <div class="song" onclick="openSong('song5.mp3','song5.png','Song 5')">❤️ Song 5</div>
+
+  <div class="player hidden" id="playerBox">
+    <img id="songImg">
+    <div id="songName"></div>
+    <button class="playBtn" onclick="togglePlay()">▶ Play / ⏸ Pause</button>
+  </div>
+</div>
+
+<script>
+const bgMusic=document.getElementById("bgMusic");
+const songPlayer=document.getElementById("songPlayer");
+const playerBox=document.getElementById("playerBox");
+const songImg=document.getElementById("songImg");
+const songName=document.getElementById("songName");
+const fireworksSound=document.getElementById("fireworksSound");
+const cakeImg=document.getElementById("cakeImg");
+const cakeTitle=document.getElementById("cakeTitle");
+
+let fireworksPlayed=false;
+
+// Auto play bg music
+window.onload=()=>{
+  bgMusic.play().catch(()=>console.log("Autoplay blocked"));
+  setTimeout(()=>{ bgMusic.muted=false; },300);
+
+  // Balloons
+  const cakeScreen=document.getElementById("cake");
+  const emojis=["🎈","🎉","🎈","🎁","🎂"];
+  for(let i=0;i<15;i++){
+    let b=document.createElement("div");
+    b.classList.add("balloon");
+    b.style.left=Math.random()*90+"%";
+    b.style.top=Math.random()*60+"%";
+    b.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+    cakeScreen.appendChild(b);
+  }
+};
+
+// Visibility
+document.addEventListener("visibilitychange",()=>{
+  document.hidden?bgMusic.pause():bgMusic.play();
+});
+
+function goHome(){
+  start.classList.add("hidden");
+  home.classList.remove("hidden");
+}
+
+function openPage(id){
+  home.classList.add("hidden");
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function back(){
+  songPlayer.pause();
+  playerBox.classList.add("hidden");
+  const zoom = document.querySelector(".zoomOverlay");
+  if(zoom) zoom.remove();
+  document.querySelectorAll(".screen").forEach(e=>e.classList.add("hidden"));
+  home.classList.remove("hidden");
+}
+
+function openSong(song,img,name){
+  bgMusic.pause();
+  songPlayer.src=song;
+  songImg.src=img;
+  songName.innerText=name;
+  playerBox.classList.remove("hidden");
+  songPlayer.play();
+}
+
+function togglePlay(){
+  songPlayer.paused?songPlayer.play():songPlayer.pause();
+}
+
+// Double tap cake cut
+function cutCake(){
+  cakeImg.src='cakecut.png';
+  if(!fireworksPlayed){
+    fireworksSound.play();
+    fireworksPlayed=true;
+  }
+  cakeTitle.innerText="🎉 Happy Birthday To You ✨❤️";
+}
+
+// Zoom photo with close ❌ upper-right
+function zoomPhoto(img){
+  const overlay=document.createElement("div");
+  overlay.classList.add("zoomOverlay");
+
+  const zoomedImg=document.createElement("img");
+  zoomedImg.src=img.src;
+  zoomedImg.classList.add("zoomedImg");
+  overlay.appendChild(zoomedImg);
+
+  const closeBtn=document.createElement("button");
+  closeBtn.innerText="❌";
+  closeBtn.classList.add("closeBtn");
+  closeBtn.onclick=()=>overlay.remove();
+  overlay.appendChild(closeBtn);
+
+  document.body.appendChild(overlay);
+}
+</script>
+
+</body>
+</html>
